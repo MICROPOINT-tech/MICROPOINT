@@ -1,0 +1,439 @@
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  Sun,
+  Battery,
+  Zap,
+  Home,
+  Building2,
+  Wrench,
+  ShieldCheck,
+  Gauge,
+  Phone,
+  Mail,
+  MapPin,
+  CheckCircle2,
+  ArrowRight,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
+// =============================================================
+// Micro Point Electronics — Renewable Energy
+// Single-file React landing site using Tailwind + shadcn/ui + lucide-react + framer-motion
+// =============================================================
+// How to customize (quick):
+// 1) Replace COMPANY_NAME, PHONE, EMAIL, ADDRESS below.
+// 2) Edit brand colors by tweaking gradient classes on wrappers.
+// 3) Deploy by copying this component into your app or ask me for a pure-HTML version.
+// =============================================================
+
+const COMPANY_NAME = "Micro Point Electronics";
+const TAGLINE = "Renewable Energy Solutions";
+const PHONE = "+91 90000 00000"; // <- replace
+const EMAIL = "sales@micropoint.example"; // <- replace
+const ADDRESS = "Chennai, Tamil Nadu"; // <- replace
+
+const features = [
+  {
+    title: "Solar Panels",
+    icon: Sun,
+    points: [
+      "Mono / Polycrystalline modules",
+      "Tier-1 brands & BIS certified",
+      "Rooftop & ground-mount"
+    ],
+  },
+  {
+    title: "On‑Grid Inverters",
+    icon: Zap,
+    points: [
+      "Net‑metering ready",
+      "Higher efficiency MPPT",
+      "Smart monitoring app"
+    ],
+  },
+  {
+    title: "Off‑Grid / Hybrid Inverters",
+    icon: Home,
+    points: [
+      "Day & night power with batteries",
+      "Seamless switchover",
+      "Expandable capacity"
+    ],
+  },
+  {
+    title: "Solar Batteries",
+    icon: Battery,
+    points: [
+      "Tubular & Li‑ion options",
+      "Long cycle life",
+      "Warranty support"
+    ],
+  },
+];
+
+const valueProps = [
+  {
+    icon: ShieldCheck,
+    title: "Trusted Multi‑Brand Dealer",
+    desc: "Genuine products with manufacturer warranties and bill & GST invoicing.",
+  },
+  {
+    icon: Wrench,
+    title: "Turnkey EPC",
+    desc: "Site survey, design, supply, installation, and after‑sales service—end to end.",
+  },
+  {
+    icon: Gauge,
+    title: "Right‑Sized Systems",
+    desc: "We size to your load profile for best ROI—no over‑promising, just performance.",
+  },
+  {
+    icon: Building2,
+    title: "Residential & Commercial",
+    desc: "Homes, shops, and small industries with net‑metering assistance.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What’s the difference between on‑grid and off‑grid inverters?",
+    a: "On‑grid systems work with the utility and can export surplus energy via net‑metering (no night‑time backup). Off‑grid/hybrid systems store energy in batteries to power loads during outages or at night.",
+  },
+  {
+    q: "Do you help with approvals and paperwork?",
+    a: "Yes. We support site survey documentation, drawings, and liaison for net‑metering/utility approvals as applicable.",
+  },
+  {
+    q: "How long does installation take?",
+    a: "Typical 3–15 business days from order confirmation for small to medium systems, depending on capacity and approvals.",
+  },
+  {
+    q: "What maintenance is required?",
+    a: "Periodic panel cleaning and health checks. We offer scheduled service plans and remote monitoring where supported.",
+  },
+];
+
+export default function MicroPointRenewableSite() {
+  const handleQuote = (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    console.log("Quote request:", data);
+    alert("Thanks! Your request has been submitted. We'll get in touch shortly.");
+    e.currentTarget.reset();
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-sky-50 to-white text-slate-800">
+      {/* Header */}
+      <header className="sticky top-0 z-50 backdrop-blur bg-white/70 border-b">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-16 items-center justify-between">
+            <a href="#home" className="flex items-center gap-3">
+              <div className="h-9 w-9 rounded-2xl bg-gradient-to-br from-sky-400 to-emerald-400 grid place-items-center text-white shadow">
+                <Sun className="h-5 w-5" />
+              </div>
+              <div className="leading-tight">
+                <div className="font-semibold">{COMPANY_NAME}</div>
+                <div className="text-xs text-slate-500">{TAGLINE}</div>
+              </div>
+            </a>
+            <nav className="hidden md:flex items-center gap-6 text-sm">
+              <a href="#products" className="hover:text-slate-900 text-slate-600">Products</a>
+              <a href="#solutions" className="hover:text-slate-900 text-slate-600">Solutions</a>
+              <a href="#brands" className="hover:text-slate-900 text-slate-600">Brands</a>
+              <a href="#faqs" className="hover:text-slate-900 text-slate-600">FAQs</a>
+              <a href="#contact" className="hover:text-slate-900 text-slate-600">Contact</a>
+            </nav>
+            <div className="hidden md:block">
+              <Button onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}>
+                Get a Free Quote
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section id="home" className="relative overflow-hidden">
+        <div className="absolute inset-0 -z-10 opacity-60">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky-200 blur-3xl" />
+          <div className="pointer-events-none absolute -left-24 top-48 h-72 w-72 rounded-full bg-emerald-200 blur-3xl" />
+        </div>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
+                Power your world with clean, reliable solar
+              </h1>
+              <p className="mt-4 text-lg text-slate-600">
+                We design and install high‑performance solar panel systems with on‑grid and off‑grid inverters
+                and durable solar batteries—optimized for homes, shops, and small industries.
+              </p>
+              <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                <Button size="lg" onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}>
+                  Get a Free Quote <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+                <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-medium shadow-sm hover:bg-slate-50">
+                  <Phone className="mr-2 h-4 w-4" /> Call {PHONE}
+                </a>
+              </div>
+              <div className="mt-6 flex items-center gap-6 text-sm text-slate-600">
+                <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-500" /> Warranty support</div>
+                <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-500" /> Net‑metering assistance</div>
+                <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-500" /> AMC & service</div>
+              </div>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="relative">
+              <div className="aspect-[4/3] rounded-2xl bg-white shadow-xl ring-1 ring-slate-200 overflow-hidden">
+                <div className="h-full w-full grid grid-cols-2">
+                  <div className="p-6 border-r">
+                    <div className="text-xs uppercase tracking-wider text-slate-500 mb-2">On‑Grid</div>
+                    <div className="text-slate-800 font-semibold">Best ROI • Net‑metering</div>
+                    <ul className="mt-3 list-disc pl-5 text-sm text-slate-600 space-y-1">
+                      <li>Exports surplus to grid</li>
+                      <li>Low maintenance</li>
+                      <li>Great for daytime loads</li>
+                    </ul>
+                  </div>
+                  <div className="p-6">
+                    <div className="text-xs uppercase tracking-wider text-slate-500 mb-2">Off‑Grid / Hybrid</div>
+                    <div className="text-slate-800 font-semibold">Backup • 24×7 Power</div>
+                    <ul className="mt-3 list-disc pl-5 text-sm text-slate-600 space-y-1">
+                      <li>Battery storage</li>
+                      <li>Seamless switchover</li>
+                      <li>Works during outages</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Value Props */}
+      <section className="py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {valueProps.map(({ icon: Icon, title, desc }) => (
+              <motion.div key={title} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }}>
+                <Card className="h-full">
+                  <CardContent className="p-6">
+                    <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-sky-400 to-emerald-400 text-white grid place-items-center shadow">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="mt-4 font-semibold text-slate-900">{title}</h3>
+                    <p className="mt-2 text-sm text-slate-600">{desc}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Products */}
+      <section id="products" className="py-12 sm:py-16 bg-slate-50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 text-center">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Products</h2>
+            <p className="mt-2 text-slate-600">High‑quality components for dependable performance.</p>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {features.map(({ title, icon: Icon, points }) => (
+              <Card key={title} className="relative">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-sky-400 to-emerald-400 text-white grid place-items-center shadow">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <CardTitle className="text-base">{title}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent className="pt-0">
+                  <ul className="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                    {points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                  <div className="mt-4">
+                    <Button variant="secondary" onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}>
+                      Request pricing
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Solutions */}
+      <section id="solutions" className="py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 text-center">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Solutions we deliver</h2>
+            <p className="mt-2 text-slate-600">From assessment to after‑sales—everything you need.</p>
+          </div>
+          <div className="grid gap-6 lg:grid-cols-3">
+            <Card>
+              <CardContent className="p-6">
+                <div className="flex items-center gap-3">
+                  <Home className="h-5 w-5 text-sky-600" />
+                  <h3 className="font-semibold">Residential Rooftop</h3>
+                </div>
+                <ul className="mt-3 list-disc pl-5 text-sm text-slate-600 space-y-1">
+                  <li>1–10 kW systems for homes & apartments</li>
+                  <li>On‑grid for savings, hybrid for backup</li>
+                  <li>Smart monitoring & safety protections</li>
+                </ul>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="p-6">
+                <div className="flex items-center gap-3">
+                  <Building2 className="h-5 w-5 text-sky-600" />
+                  <h3 className="font-semibold">Shops & Small Industries</h3>
+                </div>
+                <ul className="mt-3 list-disc pl-5 text-sm text-slate-600 space-y-1">
+                  <li>10–50 kW systems sized to load curves</li>
+                  <li>Net‑metering & demand optimization</li>
+                  <li>AMC & periodic performance checks</li>
+                </ul>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="p-6">
+                <div className="flex items-center gap-3">
+                  <Wrench className="h-5 w-5 text-sky-600" />
+                  <h3 className="font-semibold">Service & Upgrades</h3>
+                </div>
+                <ul className="mt-3 list-disc pl-5 text-sm text-slate-600 space-y-1">
+                  <li>Battery replacements & capacity add‑ons</li>
+                  <li>Inverter swaps & re‑wiring</li>
+                  <li>Cleaning & preventive maintenance</li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Brands */}
+      <section id="brands" className="py-12 sm:py-16 bg-slate-50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 text-center">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Brands we work with</h2>
+            <p className="mt-2 text-slate-600">Curated for reliability, service, and performance.</p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {["Luminous", "Kirloskar", "Microtek", "Exide"].map((b) => (
+              <div key={b} className="rounded-xl border bg-white p-4 text-center text-slate-700 shadow-sm">{b}</div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section id="faqs" className="py-12 sm:py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 text-center">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Frequently asked questions</h2>
+          </div>
+          <div className="divide-y rounded-2xl border bg-white shadow-sm">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="group open:bg-slate-50">
+                <summary className="list-none cursor-pointer select-none px-6 py-4 font-medium flex items-center justify-between">
+                  <span>{q}</span>
+                  <ArrowRight className="h-4 w-4 transition-all group-open:rotate-90" />
+                </summary>
+                <div className="px-6 pb-5 text-slate-600">{a}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="py-12 sm:py-20 bg-gradient-to-b from-white to-sky-50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-10">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Request a free site survey</h2>
+              <p className="mt-2 text-slate-600">
+                Tell us a little about your location and power needs. Our team will call you back with
+                sizing, pricing, and next steps.
+              </p>
+
+              <div className="mt-6 space-y-4 text-slate-700">
+                <div className="flex items-center gap-2"><Phone className="h-4 w-4" /> {PHONE}</div>
+                <div className="flex items-center gap-2"><Mail className="h-4 w-4" /> {EMAIL}</div>
+                <div className="flex items-center gap-2"><MapPin className="h-4 w-4" /> {ADDRESS}</div>
+              </div>
+
+              <div className="mt-8 hidden md:block rounded-2xl border bg-white p-4 shadow-sm">
+                <div className="text-sm text-slate-500">Map placeholder</div>
+                <div className="mt-2 aspect-[16/9] w-full rounded-xl bg-slate-100 grid place-items-center text-slate-400">Embed Google Map here</div>
+              </div>
+            </div>
+
+            <Card className="shadow-xl">
+              <CardHeader>
+                <CardTitle>Get a Free Quote</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleQuote} className="grid grid-cols-1 gap-4">
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <Input name="name" placeholder="Full name" required />
+                    <Input name="phone" placeholder="Phone number" required />
+                  </div>
+                  <Input name="email" type="email" placeholder="Email (optional)" />
+                  <Input name="city" placeholder="City / Area" />
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <select name="system" className="h-10 w-full rounded-md border px-3 text-sm">
+                      <option value="On-Grid">On‑Grid</option>
+                      <option value="Off-Grid">Off‑Grid</option>
+                      <option value="Hybrid">Hybrid</option>
+                      <option value="Not sure">Not sure</option>
+                    </select>
+                    <select name="capacity" className="h-10 w-full rounded-md border px-3 text-sm">
+                      {["1 kW","2 kW","3 kW","5 kW","7.5 kW","10 kW","> 10 kW"].map((c)=> <option key={c} value={c}>{c}</option>)}
+                    </select>
+                  </div>
+                  <Textarea name="notes" placeholder="Your load profile or any notes (e.g., hours of backup, roof type)" rows={4} />
+                  <div className="flex items-center gap-3">
+                    <Button type="submit">Submit Request</Button>
+                    <a href={`mailto:${EMAIL}`} className="text-sm text-slate-600 hover:underline">or email us</a>
+                  </div>
+                  <p className="text-xs text-slate-500">By submitting, you agree to be contacted about your request.</p>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
+            <div>
+              © {new Date().getFullYear()} {COMPANY_NAME}. All rights reserved.
+            </div>
+            <div className="flex items-center gap-4">
+              <a href="#products" className="hover:text-slate-900">Products</a>
+              <a href="#solutions" className="hover:text-slate-900">Solutions</a>
+              <a href="#contact" className="hover:text-slate-900">Contact</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
